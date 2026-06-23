@@ -2,7 +2,7 @@
 
 Este es un proyecto de práctica para aprender a usar Git y GitHub.
 
-## Como empezar
+## Cómo empezar
 
 1. Clona el repositorio
 2. Abre el proyecto en tu editor favorito
