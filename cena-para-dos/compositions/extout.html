@@ -1,0 +1,104 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #1f2f4d; }
+    #eo-svg { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+    #eo-vig { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 55%, rgba(6,10,20,0.5) 100%); }
+  </style>
+  <div id="root" data-composition-id="extout" data-width="1080" data-height="1920" data-start="0" data-duration="5">
+    <svg id="eo-svg" class="clip" data-start="0" data-duration="5" data-layout-allow-overflow data-layout-ignore viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="eo-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#121d33" /><stop offset="1" stop-color="#2c4269" /></linearGradient>
+        <linearGradient id="eo-spill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf8a" stop-opacity="0.45" /><stop offset="1" stop-color="#ffcf8a" stop-opacity="0" /></linearGradient>
+        <clipPath id="eo-win"><rect x="310" y="640" width="460" height="500" /></clipPath>
+      </defs>
+      <g id="eo-cam">
+        <rect x="-600" y="-600" width="2280" height="1200" fill="url(#eo-sky)" />
+        <g fill="#e8eef7" opacity="0.8"><circle cx="120" cy="140" r="2" /><circle cx="860" cy="90" r="2.5" /><circle cx="980" cy="260" r="1.6" /><circle cx="300" cy="60" r="1.8" /><circle cx="640" cy="170" r="1.5" /></g>
+        
+        <!-- roof -->
+        <path d="M-300,560 L540,330 L1380,560 L1380,600 L-300,600 Z" fill="#2a2230" />
+        <path d="M-300,548 L540,318 L1380,548 L1380,566 Q1200,580 1040,566 Q860,584 700,566 Q540,584 380,566 Q220,584 60,566 Q-120,584 -300,566 Z" fill="#eef3fa" />
+        <!-- facade -->
+        <rect x="-300" y="590" width="1680" height="1060" fill="#4a5672" />
+        <g stroke="#414c66" stroke-width="5"><line x1="-300" y1="640" x2="1380" y2="640" /><line x1="-300" y1="684" x2="1380" y2="684" /><line x1="-300" y1="728" x2="1380" y2="728" /><line x1="-300" y1="772" x2="1380" y2="772" /><line x1="-300" y1="816" x2="1380" y2="816" /><line x1="-300" y1="860" x2="1380" y2="860" /><line x1="-300" y1="904" x2="1380" y2="904" /><line x1="-300" y1="948" x2="1380" y2="948" /><line x1="-300" y1="992" x2="1380" y2="992" /><line x1="-300" y1="1036" x2="1380" y2="1036" /><line x1="-300" y1="1080" x2="1380" y2="1080" /><line x1="-300" y1="1124" x2="1380" y2="1124" /><line x1="-300" y1="1168" x2="1380" y2="1168" /><line x1="-300" y1="1212" x2="1380" y2="1212" /><line x1="-300" y1="1256" x2="1380" y2="1256" /><line x1="-300" y1="1300" x2="1380" y2="1300" /><line x1="-300" y1="1344" x2="1380" y2="1344" /><line x1="-300" y1="1388" x2="1380" y2="1388" /><line x1="-300" y1="1432" x2="1380" y2="1432" /><line x1="-300" y1="1476" x2="1380" y2="1476" /><line x1="-300" y1="1520" x2="1380" y2="1520" /><line x1="-300" y1="1564" x2="1380" y2="1564" /><line x1="-300" y1="1608" x2="1380" y2="1608" /></g>
+        <!-- window -->
+        <rect x="286" y="616" width="508" height="548" fill="#e6d6bf" />
+        <rect x="310" y="640" width="460" height="500" fill="#b07a55" />
+        <g clip-path="url(#eo-win)">
+          <rect x="310" y="640" width="460" height="500" fill="#c08560" />
+          <rect x="310" y="960" width="460" height="180" fill="#8f5a40" />
+          <ellipse cx="540" cy="900" rx="260" ry="200" fill="#ffd79a" opacity="0.35" />
+          <rect x="330" y="980" width="420" height="14" fill="#efe3cc" /><rect x="330" y="994" width="420" height="80" fill="#e6d6bf" />
+<g id="eo-him" fill="#3b2a24"><circle cx="400" cy="880" r="34" /><path d="M360,920 Q400,906 440,922 L450,990 L352,990 Z" /></g>
+<g id="eo-her" fill="#4a3030"><circle cx="680" cy="880" r="32" /><circle cx="706" cy="856" r="15" /><path d="M640,920 Q680,906 720,922 L728,990 L632,990 Z" /></g>
+<g fill="#ffe2a8" opacity="0.35"><circle cx="680" cy="880" r="40" /></g>
+<rect x="535" y="930" width="12" height="48" fill="#f3ede0" /><path d="M541,930 C536,926 536,918 541,910 C546,918 546,926 541,930 Z" fill="#ffc15a" />
+        </g>
+        <rect x="532" y="640" width="16" height="500" fill="#e6d6bf" />
+        <rect x="310" y="882" width="460" height="16" fill="#e6d6bf" />
+        <rect x="262" y="1160" width="556" height="30" fill="#d8c6ac" />
+        <path d="M262,1160 Q400,1140 540,1158 Q680,1140 818,1160 L818,1166 L262,1166 Z" fill="#f4f7fb" />
+        <!-- wreath on window -->
+        <g transform="translate(540 600)"><circle r="44" fill="none" stroke="#2f5a3e" stroke-width="22" /><g fill="#c23b3b"><circle cx="-28" cy="-28" r="6" /><circle cx="32" cy="-22" r="6" /><circle cx="30" cy="30" r="6" /></g><path d="M-14,40 L0,50 L14,40 L10,70 L0,58 L-10,70 Z" fill="#c23b3b" /></g>
+        <!-- string lights along eave -->
+        <g id="eo-lights"><circle cx="-280" cy="579" r="8" fill="#f2c14e" /><circle cx="-210" cy="587" r="8" fill="#c23b3b" /><circle cx="-140" cy="579" r="8" fill="#e9eef5" /><circle cx="-70" cy="587" r="8" fill="#4f9a6a" /><circle cx="0" cy="579" r="8" fill="#f2c14e" /><circle cx="70" cy="587" r="8" fill="#c23b3b" /><circle cx="140" cy="579" r="8" fill="#e9eef5" /><circle cx="210" cy="587" r="8" fill="#4f9a6a" /><circle cx="280" cy="579" r="8" fill="#f2c14e" /><circle cx="350" cy="587" r="8" fill="#c23b3b" /><circle cx="420" cy="579" r="8" fill="#e9eef5" /><circle cx="490" cy="587" r="8" fill="#4f9a6a" /><circle cx="560" cy="579" r="8" fill="#f2c14e" /><circle cx="630" cy="587" r="8" fill="#c23b3b" /><circle cx="700" cy="579" r="8" fill="#e9eef5" /><circle cx="770" cy="587" r="8" fill="#4f9a6a" /><circle cx="840" cy="579" r="8" fill="#f2c14e" /><circle cx="910" cy="587" r="8" fill="#c23b3b" /><circle cx="980" cy="579" r="8" fill="#e9eef5" /><circle cx="1050" cy="587" r="8" fill="#4f9a6a" /><circle cx="1120" cy="579" r="8" fill="#f2c14e" /><circle cx="1190" cy="587" r="8" fill="#c23b3b" /><circle cx="1260" cy="579" r="8" fill="#e9eef5" /><circle cx="1330" cy="587" r="8" fill="#4f9a6a" /></g>
+        <!-- spill and snow ground -->
+        <path d="M290,1650 L790,1650 L980,1920 L100,1920 Z" fill="url(#eo-spill)" />
+        <path d="M-300,1640 Q100,1600 540,1630 Q900,1600 1380,1640 L1380,2400 L-300,2400 Z" fill="#dfe7f2" />
+        <path d="M290,1650 L790,1650 L980,2000 L100,2000 Z" fill="url(#eo-spill)" opacity="0.8" />
+        <g fill="#2b3a2e"><path d="M60,1640 L120,1440 L180,1640 Z" /><path d="M900,1640 L970,1400 L1040,1640 Z" /></g>
+        <g fill="#eef3fa"><path d="M96,1520 L120,1440 L144,1520 Q120,1505 96,1520 Z" /><path d="M942,1490 L970,1400 L998,1490 Q970,1476 942,1490 Z" /></g>
+        
+      </g>
+      <g id="eo-titleWrap"><clipPath id="eo-tclip"><rect id="eo-treveal" x="140" y="250" width="0" height="300" /></clipPath>
+<text id="eo-title" x="540" y="385" text-anchor="middle" font-family="Playfair Display" font-size="104" fill="#fff4e0" clip-path="url(#eo-tclip)">Merry Christmas</text>
+<text id="eo-sub" x="540" y="455" text-anchor="middle" font-family="Playfair Display" font-style="normal" font-size="44" fill="#fff4e0" opacity="0">Some love never leaves.</text></g>
+      <g id="eo-snow" fill="#ffffff"></g>
+    </svg>
+    <div id="eo-vig"></div>
+  </div>
+  <script>
+    (function () {
+      const D = 5;
+      const $ = (id) => document.getElementById(id);
+      const E = (x) => -(Math.cos(Math.PI * x) - 1) / 2;
+      function trk(keys) { return function (t) {
+        if (t <= keys[0][0]) return keys[0][1];
+        for (let i = 0; i < keys.length - 1; i++) { const a = keys[i], b = keys[i + 1];
+          if (t < b[0]) { if (b[0] - a[0] <= 0) continue; return a[1] + (b[1] - a[1]) * E((t - a[0]) / (b[0] - a[0])); } }
+        return keys[keys.length - 1][1]; }; }
+      function mulberry32(a) { return function () { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+      const camS = trk([[0, 2.0], [3.2, 1.0], [5, 1.0]]);
+      const rnd = mulberry32(5862);
+      const flakes = [];
+      for (let i = 0; i < 140; i++) {
+        const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        const z = rnd();
+        const f = { x: rnd() * 1080, y: rnd() * 1920, v: 60 + z * 120, r: 2 + z * 6, ph: rnd() * 6.28, a: 10 + rnd() * 25, el: c };
+        c.setAttribute("r", f.r.toFixed(2)); c.setAttribute("opacity", (0.45 + z * 0.5).toFixed(2));
+        $("eo-snow").appendChild(c); flakes.push(f);
+      }
+      function render(t) {
+        const s = camS(t), fx = 540, fy = 890 + (800 - 890) * E(Math.min(1, t / 3.2));
+        $("eo-cam").setAttribute("transform", `translate(${(540 - fx * s).toFixed(2)} ${(960 - fy * s).toFixed(2)}) scale(${s.toFixed(4)})`);
+        for (const f of flakes) {
+          const y = ((f.y + f.v * t) % 1960) - 20, x = f.x + Math.sin(t * 0.9 + f.ph) * f.a;
+          f.el.setAttribute("cx", x.toFixed(1)); f.el.setAttribute("cy", y.toFixed(1));
+        }
+        const L = $("eo-lights").children;
+        for (let i = 0; i < L.length; i++) L[i].setAttribute("opacity", (0.6 + 0.4 * Math.sin(t * 2.4 + i * 1.3)).toFixed(2));
+        $("eo-him").setAttribute("transform", `rotate(${(Math.sin(t * 3.0) * 3).toFixed(2)} 400 990)`);
+        $("eo-her").setAttribute("transform", `rotate(${(Math.sin(t * 3.0 + 1.6) * -3).toFixed(2)} 680 990)`);
+        const p = Math.min(1, Math.max(0, (t - 1.8) / 1.4));
+        $("eo-treveal").setAttribute("width", (E(p) * 800).toFixed(1));
+        $("eo-sub").setAttribute("opacity", Math.min(1, Math.max(0, (t - 3.0) / 0.6)).toFixed(2));
+      }
+      const clock = { t: 0 };
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(clock, { t: 0 }, { t: D, duration: D, ease: "none", onUpdate: () => render(clock.t) }, 0);
+      render(0);
+      window.__timelines["extout"] = tl;
+    })();
+  </script>
+</template>

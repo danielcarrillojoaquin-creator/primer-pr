@@ -1,0 +1,429 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #6f4636; }
+    #rm-svg { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+    .rm-grade { position: absolute; inset: 0; pointer-events: none; }
+    #rm-cold { background: #3d5a8c; mix-blend-mode: multiply; opacity: 0.38; }
+    #rm-warm { background: #ffb46a; mix-blend-mode: soft-light; opacity: 0; }
+    #rm-vig { background: radial-gradient(ellipse at 50% 48%, rgba(0,0,0,0) 55%, rgba(10,6,4,0.55) 100%); }
+    .rm-ui { font-family: Inter, sans-serif; }
+  </style>
+  <div id="root" data-composition-id="room" data-width="1080" data-height="1920" data-start="0" data-duration="32">
+    <svg id="rm-svg" class="clip" data-start="0" data-duration="32" data-layout-allow-overflow data-layout-ignore
+      viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <clipPath id="rm-winClip"><rect x="345" y="235" width="390" height="610" /></clipPath>
+        <linearGradient id="rm-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#16233d" /><stop offset="1" stop-color="#34507a" />
+        </linearGradient>
+        <radialGradient id="rm-candleGlow">
+          <stop offset="0" stop-color="#ffd79a" stop-opacity="0.55" /><stop offset="1" stop-color="#ffd79a" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="rm-chairGlow">
+          <stop offset="0" stop-color="#ffe2a8" stop-opacity="0.75" /><stop offset="1" stop-color="#ffe2a8" stop-opacity="0" />
+        </radialGradient>
+        <filter id="rm-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14" /></filter>
+      </defs>
+
+      <g id="rm-cam" transform="translate(0 0) scale(1)">
+        <!-- wall, wainscot, floor -->
+        <rect x="-400" y="-400" width="1880" height="1760" fill="#8a5a45" />
+        <rect x="-400" y="1000" width="1880" height="345" fill="#6f4636" />
+        <rect x="-400" y="995" width="1880" height="14" fill="#5a3829" />
+        <rect x="-400" y="1340" width="1880" height="980" fill="#3b2820" />
+        <g fill="#33231c"><rect x="-400" y="1460" width="1880" height="6" /><rect x="-400" y="1620" width="1880" height="6" /><rect x="-400" y="1800" width="1880" height="6" /></g>
+        <!-- wallpaper stripes -->
+        <g fill="#83533f"><rect x="0" y="-400" width="40" height="1395" /><rect x="120" y="-400" width="40" height="1395" /><rect x="900" y="-400" width="40" height="1395" /><rect x="1020" y="-400" width="40" height="1395" /></g>
+
+        <!-- window -->
+        <rect x="325" y="215" width="430" height="650" fill="#e6d6bf" />
+        <rect x="345" y="235" width="390" height="610" fill="url(#rm-sky)" />
+        <g clip-path="url(#rm-winClip)">
+          <path d="M345,720 L400,690 L400,640 L440,610 L480,640 L480,700 L560,700 L560,660 L610,620 L660,660 L660,705 L735,690 L735,845 L345,845 Z" fill="#1b2a44" />
+          <g fill="#ffcf8a"><rect x="415" y="655" width="14" height="18" /><rect x="450" y="655" width="14" height="18" /><rect x="590" y="670" width="16" height="18" /><rect x="625" y="670" width="16" height="18" /></g>
+          <path d="M345,735 L400,705 L480,715 L560,712 L660,718 L735,705 L735,760 L345,760 Z" fill="#dfe7f2" />
+          <rect x="345" y="760" width="390" height="85" fill="#cdd8e8" />
+          <g id="rm-snow" fill="#ffffff"></g>
+        </g>
+        <rect x="533" y="235" width="14" height="610" fill="#e6d6bf" />
+        <rect x="345" y="532" width="390" height="14" fill="#e6d6bf" />
+        <rect x="305" y="860" width="470" height="26" fill="#d8c6ac" />
+        <path d="M345,858 Q440,846 540,858 Q640,846 735,858 L735,862 L345,862 Z" fill="#f4f7fb" />
+        <!-- wreath -->
+        <g transform="translate(540 238)">
+          <circle r="46" fill="none" stroke="#2f5a3e" stroke-width="22" />
+          <circle r="46" fill="none" stroke="#3d7350" stroke-width="8" stroke-dasharray="10 14" />
+          <g fill="#c23b3b"><circle cx="-30" cy="-30" r="6" /><circle cx="34" cy="-24" r="6" /><circle cx="-38" cy="20" r="6" /><circle cx="30" cy="32" r="6" /></g>
+          <path d="M-14,42 L0,52 L14,42 L10,72 L0,60 L-10,72 Z" fill="#c23b3b" />
+        </g>
+        <!-- curtains -->
+        <path d="M290,200 L360,200 Q340,520 372,890 L290,890 Z" fill="#7d2f2f" />
+        <path d="M790,200 L720,200 Q740,520 708,890 L790,890 Z" fill="#7d2f2f" />
+        <rect x="270" y="188" width="540" height="16" rx="8" fill="#4a2f22" />
+
+        <!-- wedding photo with mourning ribbon -->
+        <g id="rm-photo">
+          <rect x="84" y="394" width="192" height="252" fill="#b8874a" />
+          <rect x="98" y="408" width="164" height="224" fill="#efe3cc" />
+          <rect x="110" y="420" width="140" height="200" fill="#c9b08a" />
+          <!-- groom -->
+          <circle cx="153" cy="480" r="19" fill="#e2c39a" />
+          <path d="M134,474 Q153,452 172,474 L172,466 Q153,448 134,466 Z" fill="#4a3a2c" />
+          <path d="M126,620 L128,520 Q153,500 178,520 L180,620 Z" fill="#3a3330" />
+          <path d="M148,505 L153,540 L158,505 Z" fill="#f4efe6" />
+          <g fill="#3a2c22"><circle cx="146" cy="479" r="2" /><circle cx="160" cy="479" r="2" /></g><path d="M146,488 Q153,494 160,488" stroke="#7a4a3a" stroke-width="2" fill="none" stroke-linecap="round" />
+          <!-- bride -->
+          <circle cx="205" cy="490" r="18" fill="#e8c9a2" />
+          <path d="M186,488 Q205,462 224,488 Q232,560 240,620 L170,620 Q178,560 186,488 Z" fill="#f7f1e6" opacity="0.9" />
+          <path d="M188,484 Q205,466 222,484 Q214,472 205,472 Q196,472 188,484 Z" fill="#6b5240" />
+          <circle cx="205" cy="490" r="18" fill="#e8c9a2" />
+          <g fill="#3a2c22"><circle cx="198" cy="489" r="2" /><circle cx="212" cy="489" r="2" /></g><path d="M198,498 Q205,504 212,498" stroke="#9a4a4a" stroke-width="2" fill="none" stroke-linecap="round" />
+          <path d="M184,620 L188,526 Q205,512 222,526 L228,620 Z" fill="#fbf7ef" />
+          <g fill="#e07a7a"><circle cx="196" cy="548" r="6" /><circle cx="206" cy="552" r="6" /><circle cx="201" cy="543" r="5" fill="#f0a3a3" /></g>
+          <!-- mourning ribbon -->
+          <path d="M210,394 L276,394 L276,460 Z" fill="#141414" />
+          <path d="M222,394 L240,394 L276,430 L276,448 Z" fill="#2c2c2c" />
+          <path d="M276,394 L266,404 L284,414 Z" fill="#141414" />
+        </g>
+
+        <!-- christmas tree -->
+        <g id="rm-tree" transform="translate(1045 1040) scale(0.75)">
+          <rect x="-16" y="360" width="32" height="40" fill="#5a3a26" />
+          <path d="M0,0 L-80,150 L80,150 Z" fill="#2f5a3e" />
+          <path d="M0,90 L-105,260 L105,260 Z" fill="#2a5238" />
+          <path d="M0,180 L-130,370 L130,370 Z" fill="#244a32" />
+          <path d="M-12,-24 L0,-48 L12,-24 L-16,-38 L16,-38 Z" fill="#f2c14e" />
+          <g id="rm-bulbs">
+            <circle cx="-30" cy="120" r="9" fill="#c23b3b" /><circle cx="35" cy="135" r="8" fill="#f2c14e" />
+            <circle cx="-50" cy="235" r="9" fill="#f2c14e" /><circle cx="45" cy="215" r="9" fill="#c23b3b" />
+            <circle cx="-80" cy="340" r="10" fill="#c23b3b" /><circle cx="10" cy="300" r="9" fill="#e9eef5" /><circle cx="80" cy="335" r="10" fill="#f2c14e" />
+          </g>
+          <rect x="-110" y="372" width="70" height="56" fill="#b23a3a" /><rect x="-80" y="372" width="10" height="56" fill="#f2c14e" />
+          <rect x="30" y="384" width="60" height="44" fill="#3f6f8f" /><rect x="55" y="384" width="10" height="44" fill="#e9eef5" />
+        </g>
+
+        <!-- left chair (his) -->
+        <g fill="#4e3022">
+          <rect x="112" y="960" width="22" height="600" /><rect x="112" y="1320" width="160" height="22" />
+          <rect x="250" y="1330" width="18" height="230" /><rect x="112" y="1000" width="10" height="320" /><rect x="100" y="955" width="46" height="14" rx="5" /><rect x="150" y="1300" width="120" height="24" rx="10" fill="#9a3b3b" />
+        </g>
+        <!-- right chair (hers) -->
+        <g id="rm-chairR" transform="translate(0 0)" fill="#4e3022">
+          <rect x="896" y="960" width="22" height="600" /><rect x="758" y="1320" width="160" height="22" />
+          <rect x="762" y="1330" width="18" height="230" /><rect x="884" y="955" width="46" height="14" rx="5" />
+          <rect x="790" y="1300" width="120" height="24" rx="10" fill="#9a3b3b" />
+        </g>
+        <ellipse id="rm-chairLight" cx="880" cy="1150" rx="230" ry="300" fill="url(#rm-chairGlow)" opacity="0" />
+
+        <!-- grandma (ghost) -->
+        <g id="rm-wifeWrap" opacity="0">
+          <g id="rm-wife" transform="translate(830 1010) scale(-1 1)">
+            <use href="#rm-wifeShape" filter="url(#rm-soft)" opacity="0.9" style="fill:#ffd88f" />
+            <g id="rm-wifeShape">
+              <path d="M-58,58 C-25,42 40,42 66,62 L88,240 L-78,240 Z" fill="#b5707a" />
+              <path d="M-4,52 L14,80 L30,52 Z" fill="#f3e9df" />
+              <g id="rm-wHead" transform="rotate(0 0 40)">
+                <rect x="-14" y="25" width="28" height="34" fill="#dfae8c" />
+                <circle r="48" fill="#eec3a3" />
+                <path d="M-52,6 C-56,-40 -20,-60 14,-54 C36,-50 50,-34 50,-20 C30,-34 4,-36 -14,-30 C-24,-10 -30,20 -26,40 C-44,36 -52,22 -52,6 Z" fill="#eeebe6" />
+                <circle cx="-54" cy="-26" r="20" fill="#eeebe6" />
+                <ellipse cx="-4" cy="6" rx="9" ry="12" fill="#dfae8c" />
+                <circle cx="-4" cy="22" r="4" fill="#f2c14e" />
+                <ellipse cx="47" cy="10" rx="7" ry="10" fill="#e4b393" />
+                <ellipse id="rm-wEye" cx="26" cy="-4" rx="4" ry="5" fill="#2b2420" />
+                <path d="M16,-16 Q26,-22 36,-16" stroke="#cfc8c0" stroke-width="3.5" fill="none" stroke-linecap="round" />
+                <circle cx="34" cy="16" r="7" fill="#e89a8e" opacity="0.6" />
+                <path d="M30,30 Q40,40 50,29" stroke="#8a4a40" stroke-width="3.5" fill="none" stroke-linecap="round" />
+              </g>
+              
+            </g>
+          </g>
+        </g>
+
+        <!-- grandpa standing (setting the table) -->
+        <g id="rm-stand" transform="translate(560 900)">
+          <rect x="-52" y="300" width="48" height="350" fill="#3a3a44" />
+          <rect x="4" y="300" width="48" height="350" fill="#34343e" />
+          <path d="M-58,58 C-25,42 40,42 66,62 L82,330 L-72,330 Z" fill="#4d6b5c" />
+          <path d="M-6,52 L14,86 L32,52 Z" fill="#e9e4da" />
+          <g id="rm-sTurn" transform="scale(1 1)">
+            <g id="rm-sTilt" transform="rotate(0 0 40)">
+              <rect x="-14" y="25" width="28" height="34" fill="#d9a27f" />
+              <circle r="50" fill="#e8b996" />
+              <path d="M-50,-4 C-54,30 -30,46 -8,44 L-10,30 C-30,28 -38,10 -36,-12 Z" fill="#e9e6e0" />
+              <path d="M-42,-28 C-30,-50 -6,-54 8,-50" stroke="#e9e6e0" stroke-width="8" fill="none" stroke-linecap="round" />
+              <ellipse cx="-6" cy="4" rx="10" ry="13" fill="#d9a27f" />
+              <ellipse cx="50" cy="8" rx="9" ry="12" fill="#dea888" />
+              <ellipse id="rm-sEye" cx="26" cy="-6" rx="4" ry="5" fill="#2b2420" />
+              <path d="M16,-20 L36,-17" stroke="#efece6" stroke-width="5" stroke-linecap="round" />
+              <circle cx="27" cy="-5" r="14" fill="none" stroke="#3a3330" stroke-width="3" />
+              <line x1="13" y1="-6" x2="-4" y2="-2" stroke="#3a3330" stroke-width="3" />
+              <path d="M30,20 C38,14 52,16 54,24 C46,30 36,28 30,20 Z" fill="#efece6" />
+              <path d="M34,35 L48,36" stroke="#7a3f33" stroke-width="3.5" stroke-linecap="round" />
+            </g>
+          </g>
+          <g id="rm-sU" transform="rotate(85 40 75)">
+            <line x1="40" y1="75" x2="155" y2="75" stroke="#4d6b5c" stroke-width="30" stroke-linecap="round" />
+            <g id="rm-sF" transform="rotate(-100 155 75)">
+              <line x1="155" y1="75" x2="275" y2="75" stroke="#4d6b5c" stroke-width="26" stroke-linecap="round" />
+            </g>
+          </g>
+        </g>
+        <!-- plate carried by standing grandpa (global coords) -->
+        <g id="rm-plateR" transform="translate(756 1060)">
+          <ellipse rx="58" ry="11" fill="#d9d2c4" /><ellipse rx="40" ry="7" fill="#f6f2ea" />
+        </g>
+        <circle id="rm-sHand" cx="736" cy="1056" r="15" fill="#e8b996" />
+
+        <!-- grandpa seated -->
+        <g id="rm-manWrap" opacity="0">
+          <g id="rm-man" transform="translate(250 1010)">
+            <path d="M-58,58 C-25,42 40,42 66,62 L88,240 L-78,240 Z" fill="#4d6b5c" />
+            <path d="M-6,52 L14,86 L32,52 Z" fill="#e9e4da" />
+            <g id="rm-mHead" transform="rotate(0 0 40)">
+              <rect x="-14" y="25" width="28" height="34" fill="#d9a27f" />
+              <circle r="50" fill="#e8b996" />
+              <path d="M-50,-4 C-54,30 -30,46 -8,44 L-10,30 C-30,28 -38,10 -36,-12 Z" fill="#e9e6e0" />
+              <path d="M-42,-28 C-30,-50 -6,-54 8,-50" stroke="#e9e6e0" stroke-width="8" fill="none" stroke-linecap="round" />
+              <ellipse cx="-6" cy="4" rx="10" ry="13" fill="#d9a27f" />
+              <ellipse cx="50" cy="8" rx="9" ry="12" fill="#dea888" />
+              <ellipse id="rm-mEye" cx="26" cy="-6" rx="4" ry="5" fill="#2b2420" />
+              <path id="rm-mBrow" d="M16,-20 L36,-17" stroke="#efece6" stroke-width="5" stroke-linecap="round" />
+              <circle cx="27" cy="-5" r="14" fill="none" stroke="#3a3330" stroke-width="3" />
+              <line x1="13" y1="-6" x2="-4" y2="-2" stroke="#3a3330" stroke-width="3" />
+              <path d="M30,20 C38,14 52,16 54,24 C46,30 36,28 30,20 Z" fill="#efece6" />
+              <path id="rm-mMouthN" d="M34,35 L48,36" stroke="#7a3f33" stroke-width="3.5" stroke-linecap="round" />
+              <path id="rm-mMouthS" d="M30,31 Q41,44 53,30" stroke="#7a3f33" stroke-width="4" fill="none" stroke-linecap="round" opacity="0" />
+            </g>
+            
+          </g>
+        </g>
+
+        <!-- table -->
+        <rect x="290" y="1380" width="24" height="180" fill="#5a3726" />
+        <rect x="766" y="1380" width="24" height="180" fill="#5a3726" />
+        <rect x="240" y="1188" width="600" height="20" rx="4" fill="#f4ead6" />
+        <path d="M240,1204 L840,1204 L846,1390 Q812,1404 780,1390 Q745,1404 710,1390 Q675,1404 640,1390 Q605,1404 570,1390 Q535,1404 500,1390 Q465,1404 430,1390 Q395,1404 360,1390 Q325,1404 290,1390 Q262,1402 234,1390 Z" fill="#efe3cc" />
+        <path d="M240,1204 L840,1204 L842,1236 L238,1236 Z" fill="#e2d3b8" />
+        <!-- his plate -->
+        <g transform="translate(430 1200)"><ellipse rx="58" ry="11" fill="#d9d2c4" /><ellipse rx="40" ry="7" fill="#f6f2ea" /><ellipse cx="-6" cy="-3" rx="18" ry="5" fill="#b9783f" /><ellipse cx="14" cy="-2" rx="10" ry="4" fill="#6f9a4a" /></g>
+        <!-- phone propped up -->
+        <rect id="rm-phoneFlat" x="462" y="1189" width="70" height="7" rx="3" fill="#1d1d22" opacity="0" />
+        <g id="rm-phone">
+          <path d="M468,1196 L478,1180 L526,1180 L534,1196 Z" fill="#7a5a3a" />
+          <rect x="466" y="1082" width="64" height="112" rx="9" fill="#1d1d22" />
+          <rect id="rm-scrOff" x="470" y="1088" width="56" height="100" rx="6" fill="#0d0e12" />
+          <g id="rm-scrOn" opacity="0">
+            <rect x="470" y="1088" width="56" height="100" rx="6" fill="#2b3f63" />
+            <rect x="470" y="1150" width="56" height="38" rx="6" fill="#3b557f" />
+            <text x="498" y="1100" text-anchor="middle" class="rm-ui" font-size="4.2" fill="#dfe7f2">Tuesday, December 24</text>
+            <text x="498" y="1114" text-anchor="middle" class="rm-ui" font-size="13" font-weight="700" fill="#ffffff">8:41</text>
+            <g id="rm-notif" opacity="0">
+              <rect x="472" y="1121" width="52" height="40" rx="5" fill="#f4f1ec" />
+              <circle cx="478.5" cy="1127.5" r="3.6" fill="#e0a26b" />
+              <text x="484" y="1129" class="rm-ui" font-size="4.2" font-weight="700" fill="#1d1d22">Emma</text>
+              <text x="519" y="1129" text-anchor="end" class="rm-ui" font-size="3.2" fill="#6b6b75">now</text>
+              <text x="475" y="1138" class="rm-ui" font-size="4.2" fill="#1d1d22">Merry Christmas, Dad!</text>
+              <text x="475" y="1145" class="rm-ui" font-size="4.2" fill="#1d1d22">Wish we were there.</text>
+              <text x="475" y="1152" class="rm-ui" font-size="4.2" fill="#1d1d22">Love from Toronto</text>
+              <path d="M519,1149 c-1.6,-2.4 -5,-0.6 -3,1.8 l3,2.8 l3,-2.8 c2,-2.4 -1.4,-4.2 -3,-1.8 z" fill="#d6455a" />
+            </g>
+          </g>
+        </g>
+        <!-- candle -->
+        <ellipse id="rm-glow" cx="590" cy="1110" rx="190" ry="190" fill="url(#rm-candleGlow)" />
+        <ellipse cx="590" cy="1198" rx="26" ry="6" fill="#b8874a" />
+        <rect x="578" y="1120" width="24" height="76" fill="#f3ede0" />
+        <path d="M578,1124 Q584,1134 580,1146 L578,1146 Z" fill="#e6dcc8" />
+        <line x1="590" y1="1120" x2="590" y2="1112" stroke="#3a3330" stroke-width="2" />
+        <g id="rm-flame" transform="translate(590 1112) scale(1 1)">
+          <path d="M0,0 C-9,-6 -8,-20 0,-34 C8,-20 9,-6 0,0 Z" fill="#ffc15a" />
+          <path d="M0,0 C-4,-4 -4,-12 0,-20 C4,-12 4,-4 0,0 Z" fill="#fff3c4" />
+        </g>
+        <!-- seated arms drawn over the candle and plates -->
+        <g id="rm-wArmWrap" opacity="0"><g id="rm-wArm" transform="translate(830 1010) scale(-1 1)"><g id="rm-wU" transform="rotate(70 40 75)">
+                <line x1="40" y1="75" x2="150" y2="75" stroke="#b5707a" stroke-width="28" stroke-linecap="round" />
+                <g id="rm-wF" transform="rotate(-65 150 75)">
+                  <line x1="150" y1="75" x2="262" y2="75" stroke="#b5707a" stroke-width="24" stroke-linecap="round" />
+                  <circle cx="272" cy="75" r="14" fill="#eec3a3" />
+                </g>
+              </g></g></g>
+        <g id="rm-mArmWrap" opacity="0"><g id="rm-mArm" transform="translate(250 1010)"><g id="rm-mU" transform="rotate(70 40 75)">
+              <line x1="40" y1="75" x2="150" y2="75" stroke="#4d6b5c" stroke-width="30" stroke-linecap="round" />
+              <g id="rm-mF" transform="rotate(-65 150 75)">
+                <line x1="150" y1="75" x2="262" y2="75" stroke="#4d6b5c" stroke-width="26" stroke-linecap="round" />
+                <line id="rm-fork" x1="268" y1="72" x2="300" y2="52" stroke="#c9ccd1" stroke-width="5" stroke-linecap="round" />
+                <circle cx="272" cy="75" r="15" fill="#e8b996" />
+              </g>
+            </g></g></g>
+      </g>
+    </svg>
+    <div id="rm-cold" class="rm-grade"></div>
+    <div id="rm-warm" class="rm-grade"></div>
+    <div id="rm-vig" class="rm-grade"></div>
+  </div>
+  <script>
+    (function () {
+      const D = 32;
+      const $ = (id) => document.getElementById(id);
+      const E = (x) => -(Math.cos(Math.PI * x) - 1) / 2;
+      // keyed track: [[t, v], ...]; two keys at the same t make a hard cut
+      function trk(keys) {
+        return function (t) {
+          if (t <= keys[0][0]) return keys[0][1];
+          for (let i = 0; i < keys.length - 1; i++) {
+            const a = keys[i], b = keys[i + 1];
+            if (t < b[0]) {
+              if (b[0] - a[0] <= 0) continue;
+              return a[1] + (b[1] - a[1]) * E((t - a[0]) / (b[0] - a[0]));
+            }
+          }
+          return keys[keys.length - 1][1];
+        };
+      }
+      function mulberry32(a) {
+        return function () {
+          a |= 0; a = (a + 0x6d2b79f5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      // ---------- camera ----------
+      const camX = trk([[0, 600], [7, 580], [7, 180], [11, 180], [11, 498], [16, 498], [16, 540], [22, 540], [22, 760], [26, 740], [26, 540], [32, 540]]);
+      const camY = trk([[0, 1100], [7, 1090], [7, 520], [11, 520], [11, 1138], [16, 1138], [16, 960], [22, 1010], [22, 1110], [26, 1110], [26, 1080], [32, 1090]]);
+      const camS = trk([[0, 1.45], [7, 1.58], [7, 4.0], [11, 4.4], [11, 7.5], [16, 7.7], [16, 1.0], [22, 1.12], [22, 1.7], [26, 1.85], [26, 1.3], [32, 1.42]]);
+
+      // ---------- standing grandpa (0-7) ----------
+      const sA1 = trk([[0, 85], [0.5, 85], [1.7, 66], [4.6, 66], [5.8, 85]]);
+      const sA2 = trk([[0, -15], [0.6, -15], [1.8, 66], [4.7, 66], [5.9, -15]]);
+      const sTurn = trk([[0, 1], [2.4, 1], [2.75, -1]]);
+      const sTilt = trk([[0, 0], [3.0, 0], [3.8, -10], [5.8, -10], [6.6, -14]]);
+      const sBlink = [3.4, 6.2];
+
+      // ---------- seated grandpa (16-32) ----------
+      const mA1 = trk([[16, 70], [16.5, 70], [17.3, 30], [17.7, 30], [18.4, 70], [18.8, 70], [19.6, 30], [20.0, 30], [20.7, 70], [28.6, 70], [29.6, 35]]);
+      const mRel = trk([[16, -65], [16.6, -65], [17.4, -150], [17.8, -150], [18.5, -65], [18.9, -65], [19.7, -150], [20.1, -150], [20.8, -65], [28.7, -65], [29.7, -25]]);
+      const mHead = trk([[16, 0], [17.3, -4], [17.8, 0], [19.6, -4], [20.1, 0], [21.0, 0], [22.0, 10], [26.2, 10], [27.0, -4], [29.6, -2], [30.2, 2], [30.8, -7], [31.3, 0], [31.8, 3]]);
+      const mScoot = trk([[16, 0], [28.6, 0], [29.6, 30]]);
+      const mSag = trk([[16, 0], [21.0, 0], [22.0, 8], [26.3, 8], [27.0, 0]]);
+      const mSmile = trk([[0, 0], [27.7, 0], [28.3, 1]]);
+      const mEyeR = trk([[0, 5], [26.4, 5], [26.8, 6.5], [27.6, 6.5], [28.0, 5]]);
+      const mBlink = [19.0, 21.5, 27.3, 31.0];
+      const fork = trk([[0, 1], [28.5, 1], [28.7, 0]]);
+
+      // ---------- grandma ----------
+      const wOp = trk([[0, 0], [24.6, 0], [26.2, 0.82]]);
+      const wScoot = trk([[0, 0], [28.8, 0], [29.8, 30]]);
+      const wA1 = trk([[0, 70], [28.8, 70], [29.8, 35]]);
+      const wRel = trk([[0, -65], [28.9, -65], [29.9, -25]]);
+      const wHead = trk([[0, 0], [25.5, 0], [26.5, -4], [29.9, -4], [30.4, 2], [30.9, -3], [31.5, 3], [32, 0]]);
+      const wBlink = [27.0, 30.6];
+      const chairX = trk([[0, 0], [24.0, 0], [24.8, 30]]);
+      const chairL = trk([[0, 0], [23.0, 0], [25.0, 1], [32, 1]]);
+
+      // ---------- light ----------
+      const cold = trk([[0, 0.38], [23, 0.38], [29, 0.04]]);
+      const warm = trk([[0, 0], [23, 0], [29, 0.32]]);
+
+      // ---------- phone ----------
+      const scr = trk([[0, 0], [11.4, 0], [11.55, 1]]);
+      const notif = trk([[0, 0], [11.8, 0], [12.1, 1]]);
+
+      function blinkR(t, times, r) {
+        for (const b of times) { const d = t - b; if (d >= 0 && d < 0.16) return Math.max(0.6, r * Math.abs(d - 0.08) / 0.08); }
+        return r;
+      }
+
+      // ---------- snow ----------
+      const rnd = mulberry32(2412);
+      const flakes = [];
+      const snowG = $("rm-snow");
+      for (let i = 0; i < 70; i++) {
+        const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        const f = { x: 345 + rnd() * 390, y: rnd() * 640, v: 22 + rnd() * 30, r: 1.5 + rnd() * 3, ph: rnd() * 6.28, a: 4 + rnd() * 10, el: c };
+        c.setAttribute("r", f.r.toFixed(2)); c.setAttribute("opacity", (0.55 + rnd() * 0.45).toFixed(2));
+        snowG.appendChild(c); flakes.push(f);
+      }
+
+      function rot(id, a, cx, cy) { $(id).setAttribute("transform", `rotate(${a.toFixed(2)} ${cx} ${cy})`); }
+
+      function render(t) {
+        const s = camS(t);
+        $("rm-cam").setAttribute("transform", `translate(${(540 - camX(t) * s).toFixed(2)} ${(960 - camY(t) * s).toFixed(2)}) scale(${s.toFixed(4)})`);
+
+        for (const f of flakes) {
+          const y = 235 + ((f.y + f.v * t) % 640);
+          const x = f.x + Math.sin(t * 0.8 + f.ph) * f.a;
+          f.el.setAttribute("cx", x.toFixed(1)); f.el.setAttribute("cy", y.toFixed(1));
+        }
+
+        // standing grandpa + plate
+        const standOn = t < 7;
+        $("rm-stand").setAttribute("opacity", standOn ? 1 : 0);
+        $("rm-sHand").setAttribute("opacity", standOn ? 1 : 0);
+        const a1 = sA1(t), a2 = sA2(t);
+        rot("rm-sU", a1, 40, 75); rot("rm-sF", a2 - a1, 155, 75);
+        const r1 = (a1 * Math.PI) / 180, r2 = (a2 * Math.PI) / 180;
+        const hx = 600 + 115 * Math.cos(r1) + 130 * Math.cos(r2), hy = 975 + 115 * Math.sin(r1) + 130 * Math.sin(r2);
+        $("rm-sHand").setAttribute("cx", hx.toFixed(1)); $("rm-sHand").setAttribute("cy", hy.toFixed(1));
+        $("rm-plateR").setAttribute("transform", `translate(${(hx + 20).toFixed(1)} ${(hy + 4).toFixed(1)})`);
+        $("rm-plateR").setAttribute("opacity", standOn ? 1 : 0);
+        $("rm-sTurn").setAttribute("transform", `scale(${sTurn(t).toFixed(3)} 1)`);
+        rot("rm-sTilt", sTilt(t), 0, 40);
+        $("rm-sEye").setAttribute("ry", blinkR(t, sBlink, 5).toFixed(2));
+
+        // seated grandpa
+        $("rm-manWrap").setAttribute("opacity", t >= 16 ? 1 : 0);
+        $("rm-man").setAttribute("transform", `translate(${(250 + mScoot(t)).toFixed(1)} ${(1010 + mSag(t)).toFixed(1)})`);
+        const m1 = mA1(t);
+        rot("rm-mU", m1, 40, 75); rot("rm-mF", mRel(t), 150, 75);
+        rot("rm-mHead", mHead(t), 0, 40);
+        const sm = mSmile(t);
+        $("rm-mMouthN").setAttribute("opacity", (1 - sm).toFixed(2)); $("rm-mMouthS").setAttribute("opacity", sm.toFixed(2));
+        $("rm-mEye").setAttribute("ry", blinkR(t, mBlink, mEyeR(t)).toFixed(2));
+        $("rm-fork").setAttribute("opacity", fork(t).toFixed(2));
+
+        // grandma
+        $("rm-wifeWrap").setAttribute("opacity", wOp(t).toFixed(3));
+        $("rm-wife").setAttribute("transform", `translate(${(830 - wScoot(t)).toFixed(1)} 1010) scale(-1 1)`);
+        rot("rm-wU", wA1(t), 40, 75); rot("rm-wF", wRel(t), 150, 75);
+        rot("rm-wHead", wHead(t), 0, 40);
+        $("rm-wEye").setAttribute("ry", blinkR(t, wBlink, 5).toFixed(2));
+        $("rm-chairR").setAttribute("transform", `translate(${chairX(t).toFixed(1)} 0)`);
+        $("rm-chairLight").setAttribute("opacity", (chairL(t) * (0.85 + 0.15 * Math.sin(t * 3.1))).toFixed(3));
+
+        // candle: gentle flicker, strong gust at 22.5-23.5
+        const gust = t > 22.4 && t < 23.6 ? Math.sin(((t - 22.4) / 1.2) * Math.PI) : 0;
+        const fl = 1 + 0.05 * Math.sin(t * 9.1) + 0.03 * Math.sin(t * 23.7) + gust * 0.35 * Math.sin(t * 31);
+        const lean = gust * 0.25 * Math.sin(t * 17);
+        $("rm-flame").setAttribute("transform", `translate(590 1112) matrix(${(1 - gust * 0.3).toFixed(3)} 0 ${lean.toFixed(3)} ${fl.toFixed(3)} 0 0)`);
+        $("rm-glow").setAttribute("opacity", (0.85 + 0.1 * Math.sin(t * 7.3) + 0.3 * chairL(t)).toFixed(3));
+
+        // tree bulbs twinkle
+        const bulbs = $("rm-bulbs").children;
+        for (let i = 0; i < bulbs.length; i++) bulbs[i].setAttribute("opacity", (0.7 + 0.3 * Math.sin(t * 2.2 + i * 1.7)).toFixed(2));
+
+        $("rm-phone").setAttribute("opacity", t < 22 ? 1 : 0);
+        $("rm-phoneFlat").setAttribute("opacity", t < 22 ? 0 : 1);
+        $("rm-mArmWrap").setAttribute("opacity", t >= 16 ? 1 : 0);
+        $("rm-mArm").setAttribute("transform", `translate(${(250 + mScoot(t)).toFixed(1)} ${(1010 + mSag(t)).toFixed(1)})`);
+        $("rm-wArmWrap").setAttribute("opacity", wOp(t).toFixed(3));
+        $("rm-wArm").setAttribute("transform", `translate(${(830 - wScoot(t)).toFixed(1)} 1010) scale(-1 1)`);
+        // phone
+        $("rm-scrOn").setAttribute("opacity", scr(t).toFixed(2));
+        $("rm-notif").setAttribute("opacity", notif(t).toFixed(2));
+
+        $("rm-cold").style.opacity = cold(t).toFixed(3);
+        $("rm-warm").style.opacity = warm(t).toFixed(3);
+      }
+
+      const clock = { t: 0 };
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(clock, { t: 0 }, { t: D, duration: D, ease: "none", onUpdate: () => render(clock.t) }, 0);
+      render(0);
+      window.__timelines["room"] = tl;
+    })();
+  </script>
+</template>
